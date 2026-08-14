@@ -1,11 +1,12 @@
 use bevy::prelude::*;
+use bevy::window::{MonitorSelection, WindowMode};
 
 fn main() {
     App::new()
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "Afterlive".into(),
-                resolution: (1280, 720).into(),
+                mode: WindowMode::BorderlessFullscreen(MonitorSelection::Primary),
                 ..default()
             }),
             ..default()
