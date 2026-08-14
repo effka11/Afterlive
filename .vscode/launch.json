@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Afterlive: debug запуск",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["build", "--bin=afterlive", "--package=afterlive"],
+        "filter": {
+          "name": "afterlive",
+          "kind": "bin"
+        }
+      },
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "RUST_BACKTRACE": "full",
+        "RUST_LOG": "debug"
+      }
+    },
+    {
+      "name": "Afterlive: debug запуск (MSVC)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/debug/afterlive.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "RUST_BACKTRACE",
+          "value": "full"
+        },
+        {
+          "name": "RUST_LOG",
+          "value": "debug"
+        }
+      ],
+      "console": "integratedTerminal"
+    }
+  ]
+}
