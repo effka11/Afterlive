@@ -1,0 +1,15 @@
+[package]
+name = "afterlive"
+version = "0.1.0"
+edition = "2024"
+description = "Life sandbox in a world after the Third World War"
+
+[dependencies]
+bevy = "0.19"
+
+# Faster iterative builds without sacrificing dependency performance.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
