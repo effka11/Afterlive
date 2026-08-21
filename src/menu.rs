@@ -13,9 +13,9 @@ const TITLE_TEXT: &str = "AFTERLIVE";
 const TITLE_RULE_LETTERS: f32 = 3.0;
 
 /// Primary UI grid step.
-const GRID: f32 = 15.0;
+const GRID: f32 = 16.0;
 /// Secondary UI grid step.
-const GRID_FINE: f32 = 5.0;
+const GRID_FINE: f32 = 8.0;
 
 pub struct MenuPlugin;
 
@@ -185,9 +185,9 @@ fn menu_button(label: &'static str, action: MenuAction, font: Handle<Font>) -> i
         action,
         MenuButtonVisual { hover: 0.0 },
         Node {
-            min_width: px(GRID * 21.0),
-            padding: UiRect::px(GRID_FINE * 2.0, GRID * 2.0, GRID, GRID),
-            border: UiRect::left(px(GRID_FINE)),
+            min_width: px(GRID * 20.0),
+            padding: UiRect::px(GRID_FINE, GRID * 2.0, GRID_FINE, GRID_FINE),
+            border: UiRect::left(px(GRID_FINE / 2.0)),
             align_items: AlignItems::Center,
             ..default()
         },
@@ -195,7 +195,7 @@ fn menu_button(label: &'static str, action: MenuAction, font: Handle<Font>) -> i
         BackgroundColor(Color::NONE),
         children![(
             Text::new(label),
-            manrope(font, GRID_FINE * 4.0, FontWeight::MEDIUM),
+            manrope(font, GRID, FontWeight::MEDIUM),
             TextColor(TEXT_IDLE),
         )],
     )
