@@ -5,7 +5,7 @@ edition = "2024"
 description = "Life sandbox in a world after the Third World War"
 
 [dependencies]
-bevy = "0.19"
+bevy = { version = "0.19", features = ["webp"] }
 
 # Faster iterative builds without sacrificing dependency performance.
 [profile.dev]

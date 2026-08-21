@@ -1,3 +1,5 @@
+mod menu;
+
 use bevy::prelude::*;
 use bevy::window::{MonitorSelection, WindowMode};
 
@@ -11,11 +13,7 @@ fn main() {
             }),
             ..default()
         }))
-        .insert_resource(ClearColor(Color::srgb(0.05, 0.06, 0.07)))
-        .add_systems(Startup, setup)
+        .insert_resource(ClearColor(Color::BLACK))
+        .add_plugins(menu::MenuPlugin)
         .run();
-}
-
-fn setup(mut commands: Commands) {
-    commands.spawn(Camera2d);
 }
