@@ -29,6 +29,8 @@
 
 ![Референс геймплея 3D](references/gameplay-3d.png)
 
+Палитра и материалы без HUD: `references/style-materials.png`. Орто-листы под image-to-3D: скилл `.cursor/skills/ortho-sheets/`.
+
 ## Мультиплеер
 
 В будущем — общий мир и взаимодействие игроков друг с другом.

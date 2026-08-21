@@ -4,6 +4,10 @@
 
 Концепт: `Documents/CONCEPT.md`.
 
+## Графика
+
+Орто-листы для Rodin/Meshy: скилл `.cursor/skills/ortho-sheets/`. Стиль без HUD: `Documents/references/style-materials.png`. Кадр камеры (не класть в генератор листов): `Documents/references/gameplay-3d.png`.
+
 ## UI
 
 Сетка обязательна: первичная **15px**, вторичная **5px**. Правило: `.cursor/rules/ui-grid.mdc`.
