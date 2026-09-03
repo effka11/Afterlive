@@ -1,4 +1,5 @@
 mod menu;
+mod palette;
 
 use bevy::prelude::*;
 use bevy::window::{MonitorSelection, WindowMode};
@@ -13,7 +14,7 @@ fn main() {
             }),
             ..default()
         }))
-        .insert_resource(ClearColor(Color::BLACK))
+        .insert_resource(ClearColor(palette::BLACK))
         .add_plugins(menu::MenuPlugin)
         .run();
 }

@@ -3,11 +3,8 @@ use bevy::prelude::*;
 use bevy::text::LetterSpacing;
 use bevy::window::PrimaryWindow;
 
-const TEXT_IDLE: Color = Color::srgba(0.82, 0.80, 0.74, 0.82);
-const TEXT_HOVER: Color = Color::srgb(0.98, 0.94, 0.86);
-const ACCENT: Color = Color::srgb(0.86, 0.52, 0.22);
-const HOVER_FILL: Color = Color::srgba(0.05, 0.04, 0.03, 0.35);
-const TITLE: Color = Color::srgb(0.96, 0.94, 0.90);
+use crate::palette;
+
 const FONT_PATH: &str = "fonts/Manrope-VariableFont_wght.ttf";
 const TITLE_TEXT: &str = "AFTERLIVE";
 const TITLE_RULE_LETTERS: f32 = 3.0;
@@ -75,7 +72,7 @@ fn spawn_menu(mut commands: Commands, asset_server: Res<AssetServer>) {
             overflow: Overflow::clip(),
             ..default()
         },
-        BackgroundColor(Color::BLACK),
+        BackgroundColor(palette::BLACK),
         children![
             (
                 ImageNode::new(asset_server.load("menu/background.webp"))
@@ -98,9 +95,9 @@ fn spawn_menu(mut commands: Commands, asset_server: Res<AssetServer>) {
                 },
                 GlobalZIndex(1),
                 BackgroundGradient::from(LinearGradient::to_right(vec![
-                    ColorStop::percent(Color::srgba(0.0, 0.0, 0.0, 0.62), 0.0),
-                    ColorStop::percent(Color::srgba(0.0, 0.0, 0.0, 0.28), 22.0),
-                    ColorStop::percent(Color::srgba(0.0, 0.0, 0.0, 0.0), 48.0),
+                    ColorStop::percent(palette::OVERLAY, 0.0),
+                    ColorStop::percent(palette::OVERLAY_MID, 22.0),
+                    ColorStop::percent(palette::OVERLAY_FADE, 48.0),
                 ])),
                 children![(
                     Node {
@@ -114,7 +111,7 @@ fn spawn_menu(mut commands: Commands, asset_server: Res<AssetServer>) {
                             Text::new(TITLE_TEXT),
                             MenuTitle,
                             manrope(font.clone(), GRID * 2.0, FontWeight::LIGHT),
-                            TextColor(TITLE),
+                            TextColor(palette::TITLE),
                             LetterSpacing::Px(GRID),
                             UiTransform::from_translation(Val2::px(0, GRID)),
                             Node {
@@ -129,7 +126,7 @@ fn spawn_menu(mut commands: Commands, asset_server: Res<AssetServer>) {
                                 margin: UiRect::new(px(GRID), px(0), px(GRID * 3.0), px(GRID * 2.0)),
                                 ..default()
                             },
-                            BackgroundColor(ACCENT),
+                            BackgroundColor(palette::HUD),
                         ),
                         (
                             Node {
@@ -192,11 +189,11 @@ fn menu_button(label: &'static str, action: MenuAction, font: Handle<Font>) -> i
             ..default()
         },
         BorderColor::DEFAULT,
-        BackgroundColor(Color::NONE),
+        BackgroundColor(palette::TRANSPARENT),
         children![(
             Text::new(label),
             manrope(font, GRID, FontWeight::MEDIUM),
-            TextColor(TEXT_IDLE),
+            TextColor(palette::TEXT),
         )],
     )
 }
@@ -230,15 +227,15 @@ fn style_menu_buttons(
         let pressed = matches!(*interaction, Interaction::Pressed);
 
         *border = BorderColor {
-            left: Color::NONE.mix(&ACCENT, t),
+            left: palette::TRANSPARENT.mix(&palette::HUD, t),
             ..BorderColor::DEFAULT
         };
-        *background = BackgroundColor(Color::NONE.mix(&HOVER_FILL, t));
+        *background = BackgroundColor(palette::TRANSPARENT.mix(&palette::HOVER_FILL, t));
 
         let text = if pressed {
-            ACCENT
+            palette::HUD
         } else {
-            TEXT_IDLE.mix(&TEXT_HOVER, t)
+            palette::TEXT.mix(&palette::TEXT_HOVER, t)
         };
         for child in children.iter() {
             if let Ok(mut color) = texts.get_mut(child) {
